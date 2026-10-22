@@ -3,7 +3,14 @@ import 'package:flutter/material.dart';
 void main() {
   runApp(const MyApp());
 }
-
+const dBlue = Color(0xFF38586c);
+const dBrown = Color(0xFF290907);
+const lBrown = Color(0xFF57473A);
+const green = Color(0xFF6E8658);
+const grey = Color(0xFFD0D5CE);
+const cream = Color(0xFFEFE9E1);
+const lBlue = Color(0xFF73A1B2);
+const oWhite = Color(0xFFf4efe4);
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
