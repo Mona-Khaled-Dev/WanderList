@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'home.dart';
 
 void main() {
   runApp(const MainApp());
@@ -69,7 +70,9 @@ class MainApp extends StatelessWidget {
             ),
             OutlinedButton(
                 onPressed:(){
-                  print ('button pressed');
+                  Navigator.push(
+                    context,
+                      MaterialPageRoute(builder: (context) => const Home()),);
 
                 },
               child: Text("Learn More"),
@@ -83,5 +86,6 @@ class MainApp extends StatelessWidget {
     ),
     );
   }
+
 }
 
