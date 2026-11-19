@@ -19,73 +19,76 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          backgroundColor: const Color(0xFF38586c),
-          title: Text(
-            'WanderList',
-            style: GoogleFonts.eduNswActCursive(
-              fontSize: 30,
-              fontWeight: FontWeight.bold,
-              color: oWhite,
+        home: Builder(
+          builder: (context) => Scaffold(
+          appBar: AppBar(
+            backgroundColor: const Color(0xFF38586c),
+            title: Text(
+              'WanderList',
+              style: GoogleFonts.eduNswActCursive(
+                fontSize: 30,
+                fontWeight: FontWeight.bold,
+                color: oWhite,
+              ),
             ),
           ),
-        ),
-        body: Center(
-          child:
-          Column(
-          children: [
-            Image.network(
-              'https://media.istockphoto.com/id/1370510829/vector/map-world-seperate-countries-blue-with-white-outline.jpg?s=612x612&w=0&k=20&c=xM11CVIE6THv9bCcr_xRXb74ZWYQYIcq3YsQB5NSF68=',
-            fit: BoxFit.cover,
-            ),
-            Text("Explore the World",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontFamily:'',
-              fontSize: 30,
-              color: dBrown,
-            )),
-            Text("What's your dream destination? Let's check it off your WanderList!",
-                style: TextStyle(
-              fontFamily:'',
-              fontSize: 18,
-              color: dBrown,)),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-            ElevatedButton(
+          body: Center(
+              child:
+              Column(
+                children: [
+                  Image.network(
+                    'https://media.istockphoto.com/id/1370510829/vector/map-world-seperate-countries-blue-with-white-outline.jpg?s=612x612&w=0&k=20&c=xM11CVIE6THv9bCcr_xRXb74ZWYQYIcq3YsQB5NSF68=',
+                    fit: BoxFit.cover,
+                  ),
+                  Text("Explore the World",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontFamily: '',
+                        fontSize: 30,
+                        color: dBrown,
+                      )),
+                  Text(
+                      "What's your dream destination? Let's check it off your WanderList!",
+                      style: TextStyle(
+                        fontFamily: '',
+                        fontSize: 18,
+                        color: dBrown,)),
+                  Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        ElevatedButton(
 
-                onPressed:(){
-                  print ('button pressed');
-                },
-                child: Text("Book Now"),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor:dBlue,
-                  foregroundColor:oWhite,
-                ),
+                          onPressed: () {
+                            print('button pressed');
+                          },
+                          child: Text("Book Now"),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: dBlue,
+                            foregroundColor: oWhite,
+                          ),
 
-            ),
-            OutlinedButton(
-                onPressed:(){
-                  Navigator.push(
-                    context,
-                      MaterialPageRoute(builder: (context) => const Home()),);
+                        ),
+                        OutlinedButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
 
-                },
-              child: Text("Learn More"),
-                style: ElevatedButton.styleFrom(
-                  foregroundColor:dBlue,)
-            )
-              ]
-            )
-          ],
-        ))
-    ),
+                                MaterialPageRoute(
+                                  builder: (context) => const Home(),),);
+                            },
+                            child: Text("Learn More"),
+                            style: ElevatedButton.styleFrom(
+                              foregroundColor: dBlue,)
+                        )
+                      ]
+                  )
+                ],
+              ))
+          )),
     );
   }
-
 }
+
 

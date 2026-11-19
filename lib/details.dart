@@ -18,7 +18,9 @@ class BucketListDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     return  Scaffold(
         appBar: AppBar(
-          backgroundColor: const Color(0xFF38586c),
+          backgroundColor: dBlue,
+          foregroundColor: oWhite,
+          iconTheme: const IconThemeData(color: oWhite),
           title: Text(
             'WanderList',
             style: GoogleFonts.eduNswActCursive(
@@ -32,7 +34,7 @@ class BucketListDetails extends StatelessWidget {
               child:
               Column(
                 children: [
-                  Image.network('https://e7.pngegg.com/pngimages/712/149/png-clipart-youtube-blog-ucket-text-ucket-thumbnail.png'),
+                  Image.network('https://cdn-icons-png.flaticon.com/512/14991/14991674.png'),
 
                         Text("Long description of bucketlist feature... aksmdpmgapignvaoewugvnegirwnfwrov",
                           style: TextStyle(

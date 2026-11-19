@@ -14,13 +14,13 @@ const oWhite = Color(0xFFf4efe4);
 
 const List<Map<String, String>> features =[
   {'name': 'BucketList',
-  'image': 'https://e7.pngegg.com/pngimages/712/149/png-clipart-youtube-blog-ucket-text-ucket-thumbnail.png',
+  'image': 'https://cdn-icons-png.flaticon.com/512/14991/14991674.png',
   'description': 'Explore the World with your BucketList',},
   {'name': 'Destinations',
-    'image': 'https://png.pngtree.com/png-vector/20250603/ourmid/pngtree-interactive-maps-of-hiking-trails-for-camping-exclusive-destinations-luxury-travel-vector-png-image_16418385.png',
+    'image': 'https://static.vecteezy.com/system/resources/previews/056/080/093/non_2x/illustration-mountain-trail-vector.jpg',
     'description': 'Visit your Dream Destinations, one destination at a time '},
   {'name': 'Recommendations',
-    'image': 'https://png.pngtree.com/png-vector/20220813/ourmid/pngtree-star-review-rgb-color-icon-task-satisfaction-clip-art-vector-png-image_33191168.png',
+    'image': 'https://static.vecteezy.com/system/resources/previews/047/223/698/non_2x/businessman-holding-stars-representing-feedback-rating-vector.jpg',
     'description': 'A curated list of recommendations based on your interests'},
   {'name': 'BudgetTracker',
     'image': 'https://img.magnific.com/premium-vector/budget_1271422-19894.jpg?semt=ais_hybrid&w=740&q=80',
@@ -55,13 +55,27 @@ class Home extends StatelessWidget {
                 crossAxisSpacing: 10,),
                 itemCount: features.length,
                   itemBuilder: (context, index) {
-                  return Card(
-                    child: Column(
+                    return GestureDetector(
+                      onTap: () {
+                        if (index == 0) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => const BucketListDetails()),
+                          );
+                        }
+                      },
+                      child: Card(
+                          child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Image.network(features[index]['image']?? 'No image available',
-                          width: 100,
-                          height: 100,),
+                        SizedBox(
+                          width: 500,
+                          height: 500,
+                          child: Image.network(
+                            features[index]['image'] ?? 'No image available',
+                            fit: BoxFit.contain,
+                          ),
+                        ),
                         Text(features[index]['name']?? 'No name available',
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
@@ -76,31 +90,16 @@ class Home extends StatelessWidget {
                               color: lBrown,)),
 
                         const SizedBox(height: 8),
-                    if (index == 0)
-                    GestureDetector(onTap: (){
-                      Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const BucketListDetails()),
-
-                      );
-                    }
+                      ],
                     )
-
-
-
-
- ],
-                    )
-                  );
+                  ),
+                    );
                   }
               ),
               ),
 
       );
   }
-  //Widget home(BuildContext context){
-    //return 'home.dart';
-  //}
 
 }
 
