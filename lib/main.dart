@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'home.dart';
+import 'login.dart';
 
 void main() {
   runApp(const MainApp());
@@ -33,6 +34,26 @@ class MainApp extends StatelessWidget {
                 color: oWhite,
               ),
             ),
+          actions: [
+            
+             TextButton(
+              onPressed: (){
+                Navigator.push(
+                  context,
+                  
+                  MaterialPageRoute(
+                    builder: (context) => const Login(),),);
+              }, 
+              child: const Text('Login'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                foregroundColor: Colors.white, 
+
+              ),
+              ),
+             Padding(padding :const EdgeInsets.only(right: 16.0)),    
+              
+          ],
           ),
           body: Center(
               child:
