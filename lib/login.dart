@@ -98,8 +98,11 @@ class _LoginState extends State<Login> {
               : Icons.visibility_off,
             )),),
             validator: (value){
-               if ((value == null || value.isEmpty) && value!.length<6 ) {
+               if (value == null || value.isEmpty ) {
                  return "Please enter your password";
+               }
+               if(value.length<6){
+                return "Password must be at least 6 character";
                }
                return null;
             },
@@ -111,8 +114,17 @@ class _LoginState extends State<Login> {
               .showSnackBar(
                 const SnackBar(content: Text("Login Successful"),),
               );
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const Home(),),);
             }
-          }, child: Text("Login")),
+          },
+          style: ElevatedButton.styleFrom(
+            backgroundColor:dBlue ,
+            foregroundColor: oWhite ,
+          ), 
+          child: Text("Login")),
           ],
           ),
           ),
