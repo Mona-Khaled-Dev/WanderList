@@ -1,0 +1,102 @@
+import 'package:flutter/material.dart';
+import '../../core/utils/validators.dart';
+import '../../core/widgets/app_text_field.dart';
+import '../preferences/travel_preferences_screen.dart';
+import 'register_screen.dart';
+
+class SignInScreen extends StatefulWidget {
+  const SignInScreen({super.key});
+
+  @override
+  State<SignInScreen> createState() => _SignInScreenState();
+}
+
+class _SignInScreenState extends State<SignInScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _emailCtrl = TextEditingController();
+  final _passwordCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _emailCtrl.dispose();
+    _passwordCtrl.dispose();
+    super.dispose();
+  }
+
+  void _signIn() {
+    if (!_formKey.currentState!.validate()) return;
+
+    // TODO: call your real auth service / API here.
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const TravelPreferencesScreen()),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Image.asset('assets/images/logo.png', height: 150),
+                  const SizedBox(height: 16),
+                  Text('Welcome back',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.headlineLarge),
+                  const SizedBox(height: 8),
+                  Text('Sign in to continue your journey',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(color: theme.colorScheme.outline)),
+                  const SizedBox(height: 32),
+                  AppTextField(
+                    controller: _emailCtrl,
+                    label: 'Email',
+                    icon: Icons.email_outlined,
+                    keyboardType: TextInputType.emailAddress,
+                    validator: Validators.email,
+                  ),
+                  const SizedBox(height: 16),
+                  AppTextField(
+                    controller: _passwordCtrl,
+                    label: 'Password',
+                    icon: Icons.lock_outline,
+                    isPassword: true,
+                    textInputAction: TextInputAction.done,
+                    validator: Validators.password,
+                  ),
+                  const SizedBox(height: 24),
+                  ElevatedButton(onPressed: _signIn, child: const Text('Sign In')),
+                  const SizedBox(height: 16),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text("Don't have an account?"),
+                      TextButton(
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const RegisterScreen()),
+                        ),
+                        child: const Text('Register'),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

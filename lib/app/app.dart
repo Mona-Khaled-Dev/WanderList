@@ -1,20 +1,18 @@
 import 'package:flutter/material.dart';
-import '/core/theme/app_theme.dart';
-import 'package:wanderlist/features/profile/profile_screen.dart';
+import '../core/theme/app_theme.dart';
+import '../features/auth/sign_in_screen.dart';
+import '../features/home/home_screen.dart';
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class TravelApp extends StatelessWidget {
+  const TravelApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
-
       title: 'WanderList',
-
-      theme: appTheme,
-
-      //home: const Screen(),
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      home:  HomeScreen(),
     );
   }
 }
