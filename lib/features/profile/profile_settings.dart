@@ -12,14 +12,14 @@ class ProfileSettingsScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: textColor),
+          icon: Icon(Icons.arrow_back, color: AppColors.soot),
           onPressed: () {
             Navigator.pop(context);
           },
         ),
         title: Text(
           'Settings',
-          style: TextStyle(color: textColor, fontWeight: FontWeight.bold, fontSize: 24),
+          style: TextStyle(color: AppColors.soot, fontWeight: FontWeight.bold, fontSize: 24),
         ),
         centerTitle: true,
       ),
@@ -32,14 +32,14 @@ class ProfileSettingsScreen extends StatelessWidget {
                 CircleAvatar(
                   radius: 50,
                   backgroundColor: Colors.white,
-                  child: Icon(Icons.person_rounded, size: 80, color: primaryColor),
+                  child: Icon(Icons.person_rounded, size: 80, color: AppColors.soot),
                 ),
                 Positioned(
                   bottom: 0,
                   right: 0,
                   child: Container(
                     decoration: BoxDecoration(
-                      color: primaryColor,
+                      color: AppColors.soot,
                       shape: BoxShape.circle,
                     ),
                     child: IconButton(
@@ -69,16 +69,16 @@ class ProfileSettingsScreen extends StatelessWidget {
           _buildSectionTitle('Account Settings'),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: Icon(Icons.lock, color: primaryColor),
-            title: Text('Change Password', style: TextStyle(color: textColor)),
-            trailing: Icon(Icons.arrow_forward_ios, size: 16, color: secondaryColor),
+            leading: Icon(Icons.lock, color: AppColors.soot),
+            title: Text('Change Password', style: TextStyle(color: AppColors.soot)),
+            trailing: Icon(Icons.arrow_forward_ios, size: 16, color: AppColors.eucalyptus),
             onTap: () {},
           ),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: Icon(Icons.notifications, color: primaryColor),
-            title: Text('Notifications', style: TextStyle(color: textColor)),
-            trailing: Icon(Icons.arrow_forward_ios, size: 16, color: secondaryColor),
+            leading: Icon(Icons.notifications, color: AppColors.soot),
+            title: Text('Notifications', style: TextStyle(color: AppColors.soot)),
+            trailing: Icon(Icons.arrow_forward_ios, size: 16, color: AppColors.eucalyptus),
             onTap: () {},
           ),
           const SizedBox(height: 32),
@@ -114,7 +114,7 @@ class ProfileSettingsScreen extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 12.0),
       child: Text(
         title,
-        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: textColor),
+        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.soot),
       ),
     );
   }
@@ -122,11 +122,11 @@ class ProfileSettingsScreen extends StatelessWidget {
   Widget _buildTextField(String label, String initialValue, IconData icon) {
     return TextFormField(
       initialValue: initialValue,
-      style: TextStyle(color: textColor),
+      style: TextStyle(color: AppColors.soot),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: TextStyle(color: secondaryColor),
-        prefixIcon: Icon(icon, color: secondaryColor),
+        labelStyle: TextStyle(color: AppColors.eucalyptus),
+        prefixIcon: Icon(icon, color: AppColors.eucalyptus),
         filled: true,
         fillColor: Colors.white,
         border: OutlineInputBorder(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wanderlist/core/theme/app_theme.dart';
-import 'destination_details_screen.dart';
+import 'package:wanderlist/features//destinations.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -19,7 +19,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       'name': 'Santorini',
       'category': 'Beaches',
       'description': 'White buildings, blue domes, and stunning sunsets.',
-      'image': 'https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=500',
+      'image': 'https://www.esperas-santorini.com/media/rduihn20/oia_santorini_sunset.jpg?anchor=center&mode=crop&width=1024&height=512&upscale=false',
       'rating': 4.8,
       'reviews': 120,
     },
@@ -27,7 +27,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       'name': 'Swiss Alps',
       'category': 'Mountains',
       'description': 'Breathtaking snowy peaks and world-class skiing.',
-      'image': 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=500',
+      'image': 'https://alpexcursion.com/storage/media/Zermatt/zermatt-s-winter-in-switzerland.webp',
       'rating': 4.9,
       'reviews': 340,
     },
@@ -43,7 +43,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       'name': 'New York',
       'category': 'Cities',
       'description': 'The city that never sleeps. Times Square and Central Park.',
-      'image': 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=500',
+      'image': 'https://www.concordehotelnewyork.com/hs-fs/hubfs/Times%20Square%20guide-tc.jpg?width=1236&height=1472&name=Times%20Square%20guide-tc.jpg',
       'rating': 4.6,
       'reviews': 500,
     },
@@ -59,7 +59,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       'name': 'Paris',
       'category': 'Cities',
       'description': 'The city of love, art, and the Eiffel Tower.',
-      'image': 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500',
+      'image': 'https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=375%2Cheight=375%2Cdpr=2/tour_img/d00565afff409feb.jpeg',
       'rating': 4.5,
       'reviews': 800,
     },
@@ -77,13 +77,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
     }).toList();
 
     return Scaffold(
-      backgroundColor: backgroundColor,
+      backgroundColor: AppColors.mist,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text(
           'Explore',
-          style: TextStyle(color: textColor, fontWeight: FontWeight.bold, fontSize: 28),
+          style: TextStyle(color: AppColors.soot, fontWeight: FontWeight.bold, fontSize: 28),
         ),
         centerTitle: false,
       ),
@@ -100,8 +100,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
               },
               decoration: InputDecoration(
                 hintText: 'Where to next?',
-                hintStyle: TextStyle(color: secondaryColor),
-                prefixIcon: Icon(Icons.search, color: secondaryColor),
+                hintStyle: TextStyle(color: AppColors.eucalyptus),
+                prefixIcon: Icon(Icons.search, color: AppColors.eucalyptus),
                 filled: true,
                 fillColor: Colors.white,
                 border: OutlineInputBorder(
@@ -128,10 +128,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   child: ChoiceChip(
                     label: Text(category),
                     selected: isSelected,
-                    selectedColor: primaryColor,
+                    selectedColor: AppColors.soot,
                     backgroundColor: Colors.white,
                     labelStyle: TextStyle(
-                      color: isSelected ? Colors.white : textColor,
+                      color: isSelected ? Colors.white : AppColors.soot,
                       fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                     ),
                     onSelected: (selected) {
@@ -148,7 +148,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
           Expanded(
             child: filteredDestinations.isEmpty
-                ? Center(child: Text('No destinations found.', style: TextStyle(color: textColor)))
+                ? Center(child: Text('No destinations found.', style: TextStyle(color: AppColors.soot)))
                 : GridView.builder(
               padding: const EdgeInsets.all(16.0),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -212,7 +212,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 16,
-                                  color: textColor,
+                                  color: AppColors.soot,
                                 ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -224,7 +224,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                   const SizedBox(width: 4),
                                   Text(
                                     '${dest['rating']} (${dest['reviews']})',
-                                    style: TextStyle(fontSize: 12, color: secondaryColor),
+                                    style: TextStyle(fontSize: 12, color: AppColors.eucalyptus),
                                   ),
                                 ],
                               ),

@@ -11,11 +11,10 @@ class MainNavigationScreen extends StatefulWidget {
 }
 
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
-  int _selectedIndex = 0; // Starts at Home
+  int _selectedIndex = 1; // Starts at Home
 
-  // List of your three main screens
   final List<Widget> _screens = [
-    const LandingScreen(),
+    const Center(child: Text('Home Screen Coming Soon')),
     const ExploreScreen(),
     const ProfileScreen(),
   ];
