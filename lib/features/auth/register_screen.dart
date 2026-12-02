@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/utils/validators.dart';
 import '../../core/widgets/app_text_field.dart';
 import '../preferences/travel_preferences_screen.dart';
+import '../auth/sign_in_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -55,9 +56,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Center(
-                  child: Image.asset('assets/images/logo.png', height: 90),
+                  child: Image.asset('assets/images/logoV3.png', height: 200),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 5),
                 Text('Join the adventure', style: theme.textTheme.headlineLarge),
                 const SizedBox(height: 8),
                 Text('Create an account to plan your trips',
@@ -106,7 +107,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   children: [
                     const Text('Already have an account?'),
                     TextButton(
-                      onPressed: () => Navigator.pop(context),
+                      onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const SignInScreen(),
+                            ),
+                          ),
                       child: const Text('Sign In'),
                     ),
                   ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wanderlist/features/home/home_screen.dart';
 import '../../core/utils/validators.dart';
 import 'travel_preferences.dart';
 
@@ -249,7 +250,14 @@ class _TravelPreferencesScreenState extends State<TravelPreferencesScreen> {
                 const SizedBox(height: 32),
 
                 ElevatedButton(
-                  onPressed: _save,
+                  onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const HomeScreen(),
+                            ),
+                          );
+                        },
                   child: const Text('Save & Continue'),
                 ),
               ],

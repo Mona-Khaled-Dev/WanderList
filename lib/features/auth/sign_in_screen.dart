@@ -38,17 +38,20 @@ class _SignInScreenState extends State<SignInScreen> {
     final theme = Theme.of(context);
 
     return Scaffold(
+       appBar: AppBar(
+        title: const Text('Sign in'),
+      ),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(10),
             child: Form(
               key: _formKey,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Image.asset('assets/images/logo.png', height: 150),
-                  const SizedBox(height: 16),
+                  Image.asset('assets/images/logoV3.png', height: 200),
+                  const SizedBox(height: 5),
                   Text('Welcome back',
                       textAlign: TextAlign.center,
                       style: theme.textTheme.headlineLarge),
