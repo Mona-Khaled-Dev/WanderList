@@ -1,7 +1,6 @@
-
 import 'package:flutter/material.dart';
 import '/core/theme/app_theme.dart';
-//import '/features/splash/splash_screen.dart';
+import 'package:wanderlist/features/profile/profile_screen.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -15,7 +14,7 @@ class MyApp extends StatelessWidget {
 
       theme: appTheme,
 
-      //home: const SplashScreen(),
+      //home: const Screen(),
     );
   }
 }

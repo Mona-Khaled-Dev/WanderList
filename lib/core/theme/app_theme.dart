@@ -42,4 +42,12 @@ final ThemeData appTheme = ThemeData(
       foregroundColor: Colors.white,
     ),
   ),
+
+    // Navbar design
+    bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      backgroundColor: Color(0xFFEFE9E1), // Slightly darker ivory for the bar
+      selectedItemColor: primaryColor,
+      unselectedItemColor: secondaryColor,
+      selectedLabelStyle: TextStyle(fontWeight: FontWeight.bold),
+    ),
 );
