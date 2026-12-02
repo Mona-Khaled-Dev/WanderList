@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 /// WanderList palette
 class AppColors {
@@ -31,14 +32,18 @@ class AppTheme {
       outlineVariant: AppColors.eucalyptus,
     );
 
+    // Team font: IBM Plex Serif for all text
     final textTheme = const TextTheme(
       headlineLarge: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
       titleLarge: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
       titleMedium: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
       bodyMedium: TextStyle(fontSize: 16),
       bodySmall: TextStyle(fontSize: 13),
-    ).apply(bodyColor: AppColors.soot, displayColor: AppColors.soot);
-
+    ).apply(
+      bodyColor: AppColors.soot,
+      displayColor: AppColors.soot,
+      fontFamily: GoogleFonts.ibmPlexSerif().fontFamily,
+    );
     OutlineInputBorder border(Color color, [double width = 1]) =>
         OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
@@ -61,7 +66,7 @@ class AppTheme {
         filled: true,
         fillColor: AppColors.mist.withAlpha(110), // soft mist surface
         contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         labelStyle: const TextStyle(color: AppColors.mutedText),
         prefixIconColor: AppColors.soot,
         suffixIconColor: AppColors.soot,
@@ -78,9 +83,9 @@ class AppTheme {
           elevation: 0,
           minimumSize: const Size.fromHeight(54),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
           textStyle:
-              const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
