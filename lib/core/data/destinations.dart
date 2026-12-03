@@ -3,6 +3,9 @@ class Destination {
   int price;
   bool visited = false;
 
+  // Extra details shown on the details screen
+  String description = '', notes = '';
+
   // This trip's budget
   double estimated = 0, flights = 0, hotel = 0, transport = 0, food = 0;
 

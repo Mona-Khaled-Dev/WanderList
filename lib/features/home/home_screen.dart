@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:wanderlist/features/bucket%20list/bucket_list.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../core/data/destinations.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -28,17 +30,21 @@ class _HomeScreenState extends State<HomeScreen> {
 
   // Opens a screen, then refreshes Home when the user comes back
   void open(Widget screen) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) => screen))
-        .then((value) => setState(() {}));
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => screen),
+    ).then((value) => setState(() {}));
   }
 
   @override
   Widget build(BuildContext context) {
     final title = Theme.of(context).textTheme.titleLarge;
-    final results = destinations
-        .where((d) => d.name.toLowerCase().contains(search.toLowerCase()));
-    final recommended = destinations
-        .where((d) => userInterests.contains(d.category) && d != destinations[0]);
+    final results = destinations.where(
+      (d) => d.name.toLowerCase().contains(search.toLowerCase()),
+    );
+    final recommended = destinations.where(
+      (d) => userInterests.contains(d.category) && d != destinations[0],
+    );
 
     return Scaffold(
       body: ListView(
@@ -59,17 +65,25 @@ class _HomeScreenState extends State<HomeScreen> {
                     ClipRect(
                       child: Transform.scale(
                         scale: 1.5,
-                        child: Image.asset('assets/images/logo.png', height: 130),
+                        child: Image.asset(
+                          'assets/images/logo.png',
+                          height: 130,
+                        ),
                       ),
                     ),
-                    Text('Welcome back!', style: title?.copyWith(color: Colors.white)),
+                    Text(
+                      'Welcome back!',
+                      style: title?.copyWith(color: Colors.white),
+                    ),
                   ],
                 ),
                 const Positioned(
                   top: 0,
                   right: 0,
                   child: CircleAvatar(
-                      backgroundColor: AppColors.mist, child: Icon(Icons.person)),
+                    backgroundColor: AppColors.mist,
+                    child: Icon(Icons.person),
+                  ),
                 ),
               ],
             ),
@@ -105,8 +119,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       subtitle: '${d.country} · from \$${d.price}',
                       onTap: () => open(BudgetTrackerScreen(destination: d)),
                       trailing: IconButton(
-                        icon: Icon(bucketList.contains(d)
-                            ? Icons.favorite : Icons.favorite_border),
+                        icon: Icon(
+                          bucketList.contains(d)
+                              ? Icons.favorite
+                              : Icons.favorite_border,
+                        ),
                         onPressed: () => toggleBucket(d),
                       ),
                     ),
@@ -116,7 +133,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   PhotoCard(
                     d: destinations[0],
                     height: 200,
-                    onTap: () => open(BudgetTrackerScreen(destination: destinations[0])),
+                    onTap: () =>
+                        open(BudgetTrackerScreen(destination: destinations[0])),
                     onHeart: () => toggleBucket(destinations[0]),
                   ),
                   const SizedBox(height: 24),
@@ -135,7 +153,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: PhotoCard(
                               d: d,
                               height: 200,
-                              onTap: () => open(BudgetTrackerScreen(destination: d)),
+                              onTap: () =>
+                                  open(BudgetTrackerScreen(destination: d)),
                               onHeart: () => toggleBucket(d),
                             ),
                           ),
@@ -150,7 +169,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: ElevatedButton.icon(
                           icon: const Icon(Icons.bookmark),
                           label: const Text('Bucket List'),
-                          onPressed: () {}, // teammate's screen (F)
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => BucketListScreen(),
+                              ),
+                            );
+                          }, // teammate's screen (F)
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -173,8 +199,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       subtitle: d.visited ? 'Visited' : 'To Visit',
                       onTap: () => open(BudgetTrackerScreen(destination: d)),
                       trailing: IconButton(
-                        icon: Icon(d.visited
-                            ? Icons.check_circle : Icons.radio_button_unchecked),
+                        icon: Icon(
+                          d.visited
+                              ? Icons.check_circle
+                              : Icons.radio_button_unchecked,
+                        ),
                         onPressed: () => setState(() => d.visited = !d.visited),
                       ),
                     ),

@@ -1,0 +1,71 @@
+import 'package:flutter/material.dart';
+
+import '../../core/data/destinations.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../add destination/add_destination.dart';
+import '../destination details/destination_details.dart';
+
+class BucketListScreen extends StatefulWidget {
+  const BucketListScreen({super.key});
+
+  @override
+  State<BucketListScreen> createState() => _BucketListScreenState();
+}
+
+class _BucketListScreenState extends State<BucketListScreen> {
+  // Open another screen, then refresh when we come back
+  Future<void> _open(Widget screen) async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('My Bucket List')),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => _open(const AddDestinationScreen()),
+        child: const Icon(Icons.add),
+      ),
+      body: bucketList.isEmpty
+          ? const Center(
+              child: Text('Your bucket list is empty. Add a destination!'),
+            )
+          : GridView.builder(
+              padding: const EdgeInsets.all(16),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 0.75,
+              ),
+              itemCount: bucketList.length,
+              itemBuilder: (context, index) {
+                final d = bucketList[index];
+                return Column(
+                  children: [
+                    PhotoCard(
+                      d: d,
+                      height: 170,
+                      onTap: () =>
+                          _open(DestinationDetailsScreen(destination: d)),
+                      // The heart is filled for saved items, so tapping removes it
+                      onHeart: () => setState(() => bucketList.remove(d)),
+                    ),
+                    const SizedBox(height: 6),
+                    // Tap the chip to switch between To Visit / Visited
+                    ActionChip(
+                      avatar: Icon(
+                        d.visited ? Icons.check_circle : Icons.schedule,
+                        size: 18,
+                      ),
+                      label: Text(d.visited ? 'Visited' : 'To Visit'),
+                      onPressed: () => setState(() => d.visited = !d.visited),
+                    ),
+                  ],
+                );
+              },
+            ),
+    );
+  }
+}
