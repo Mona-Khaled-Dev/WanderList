@@ -159,7 +159,7 @@ flutter run
 | **Mona Khaled** | E. Home Dashboard · I. Budget Tracker |
 | **Rokaya Ayman** | A. Splash Screen · B. Welcome Screen |
 
-## 🙏 Acknowledgements
+## ♥️ Acknowledgements
 
 Built during **Professional Training in Mobile Apps Programming**, with thanks to
 our instructors **Eng. Sara Ashraf**, **Eng. Andrew Amged** and **Eng. Youssof Osama**.
