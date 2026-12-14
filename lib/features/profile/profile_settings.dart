@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:wanderlist/core/theme/app_theme.dart';
 import 'package:wanderlist/features/landing/landing_screen.dart';
@@ -19,7 +20,11 @@ class ProfileSettingsScreen extends StatelessWidget {
         ),
         title: Text(
           'Settings',
-          style: TextStyle(color: AppColors.soot, fontWeight: FontWeight.bold, fontSize: 24),
+          style: TextStyle(
+            color: AppColors.soot,
+            fontWeight: FontWeight.bold,
+            fontSize: 24,
+          ),
         ),
         centerTitle: true,
       ),
@@ -32,7 +37,11 @@ class ProfileSettingsScreen extends StatelessWidget {
                 CircleAvatar(
                   radius: 50,
                   backgroundColor: Colors.white,
-                  child: Icon(Icons.person_rounded, size: 80, color: AppColors.soot),
+                  child: Icon(
+                    Icons.person_rounded,
+                    size: 80,
+                    color: AppColors.soot,
+                  ),
                 ),
                 Positioned(
                   bottom: 0,
@@ -43,9 +52,12 @@ class ProfileSettingsScreen extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                     child: IconButton(
-                      icon: const Icon(Icons.camera_alt, color: Colors.white, size: 20),
-                      onPressed: () {
-                      },
+                      icon: const Icon(
+                        Icons.camera_alt,
+                        color: Colors.white,
+                        size: 20,
+                      ),
+                      onPressed: () {},
                     ),
                   ),
                 ),
@@ -61,7 +73,11 @@ class ProfileSettingsScreen extends StatelessWidget {
           const SizedBox(height: 24),
 
           _buildSectionTitle('Travel Preferences'),
-          _buildTextField('Travel Budget', 'E£200K', Icons.account_balance_wallet),
+          _buildTextField(
+            'Travel Budget',
+            'E£200K',
+            Icons.account_balance_wallet,
+          ),
           const SizedBox(height: 12),
           _buildTextField('Preferred Currency', 'E£', Icons.attach_money),
           const SizedBox(height: 24),
@@ -70,15 +86,29 @@ class ProfileSettingsScreen extends StatelessWidget {
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: Icon(Icons.lock, color: AppColors.soot),
-            title: Text('Change Password', style: TextStyle(color: AppColors.soot)),
-            trailing: Icon(Icons.arrow_forward_ios, size: 16, color: AppColors.eucalyptus),
+            title: Text(
+              'Change Password',
+              style: TextStyle(color: AppColors.soot),
+            ),
+            trailing: Icon(
+              Icons.arrow_forward_ios,
+              size: 16,
+              color: AppColors.eucalyptus,
+            ),
             onTap: () {},
           ),
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: Icon(Icons.notifications, color: AppColors.soot),
-            title: Text('Notifications', style: TextStyle(color: AppColors.soot)),
-            trailing: Icon(Icons.arrow_forward_ios, size: 16, color: AppColors.eucalyptus),
+            title: Text(
+              'Notifications',
+              style: TextStyle(color: AppColors.soot),
+            ),
+            trailing: Icon(
+              Icons.arrow_forward_ios,
+              size: 16,
+              color: AppColors.eucalyptus,
+            ),
             onTap: () {},
           ),
           const SizedBox(height: 32),
@@ -91,16 +121,24 @@ class ProfileSettingsScreen extends StatelessWidget {
                 backgroundColor: Colors.red[50], // Light red
                 foregroundColor: Colors.red,
                 elevation: 0,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
-              onPressed: () {
+              onPressed: () async {
+                await FirebaseAuth.instance.signOut();
+                if (!context.mounted) return;
+
                 Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(builder: (context) => LandingScreen()),
-                      (Route<dynamic> route) => false,
+                  (Route<dynamic> route) => false,
                 );
               },
-              child: const Text('Log Out', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+              child: const Text(
+                'Log Out',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              ),
             ),
           ),
           const SizedBox(height: 16),
@@ -114,7 +152,11 @@ class ProfileSettingsScreen extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 12.0),
       child: Text(
         title,
-        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.soot),
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: AppColors.soot,
+        ),
       ),
     );
   }
