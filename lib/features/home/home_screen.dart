@@ -6,6 +6,7 @@ import '../../core/data/destinations.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../budget/budget_tracker_screen.dart';
 import '../budget/budget_overview_screen.dart';
+import '../profile/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -77,14 +78,24 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ],
                 ),
-                const Positioned(
-                  top: 0,
-                  right: 0,
-                  child: CircleAvatar(
-                    backgroundColor: AppColors.mist,
-                    child: Icon(Icons.person),
-                  ),
-                ),
+               Positioned(
+                top: 0,
+                right: 0,
+                child: GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ProfileScreen(),
+                        ),
+                        );
+                        },
+                        child: const CircleAvatar(
+                          backgroundColor: AppColors.mist,
+                          child: Icon(Icons.person),
+                          ),
+                          ),
+                          ),
               ],
             ),
           ),
