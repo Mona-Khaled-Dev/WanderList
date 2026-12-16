@@ -78,24 +78,24 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ],
                 ),
-                Positioned(
-                  top: 0,
-                  right: 0,
-                  child: GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => ProfileScreen(),
+              Positioned(
+                top: 0,
+                right: 0,
+                child: GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ProfileScreen(),
                         ),
-                      );
-                    },
-                    child: const CircleAvatar(
-                      backgroundColor: AppColors.mist,
-                      child: Icon(Icons.person),
+                        );
+                        },
+                        child: const CircleAvatar(
+                          backgroundColor: AppColors.mist,
+                          child: Icon(Icons.person),
+                          ),
+                          ),
                     ),
-                  ),
-                ),
               ],
             ),
           ),
