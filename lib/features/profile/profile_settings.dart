@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:wanderlist/core/theme/app_theme.dart';
-import 'package:wanderlist/features/landing/landing_screen.dart';
+import 'package:wanderlist/features/auth/sign_in_screen.dart';
 
 class ProfileSettingsScreen extends StatelessWidget {
   const ProfileSettingsScreen({super.key});
@@ -131,7 +131,7 @@ class ProfileSettingsScreen extends StatelessWidget {
 
                 Navigator.pushAndRemoveUntil(
                   context,
-                  MaterialPageRoute(builder: (context) => LandingScreen()),
+                  MaterialPageRoute(builder: (context) => SignInScreen()),
                   (Route<dynamic> route) => false,
                 );
               },

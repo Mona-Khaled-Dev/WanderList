@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:wanderlist/features/landing/landing_screen.dart';
 import 'package:wanderlist/features/explore/explore_screen.dart';
 import 'package:wanderlist/features/profile/profile_screen.dart';
+import 'package:wanderlist/features/home/home_screen.dart';
 
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});
@@ -11,10 +11,10 @@ class MainNavigationScreen extends StatefulWidget {
 }
 
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
-  int _selectedIndex = 1; // Starts at Home
+  int _selectedIndex = 0; // Starts at Home
 
   final List<Widget> _screens = [
-    const Center(child: Text('Home Screen Coming Soon')),
+    const HomeScreen(),
     const ExploreScreen(),
     const ProfileScreen(),
   ];
