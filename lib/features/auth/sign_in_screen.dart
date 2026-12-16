@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/utils/validators.dart';
 import '../../core/widgets/app_text_field.dart';
-import '../preferences/travel_preferences_screen.dart';
+import '../home/home_screen.dart';
 import 'register_screen.dart';
 
 class SignInScreen extends StatefulWidget {
@@ -39,14 +39,25 @@ class _SignInScreenState extends State<SignInScreen> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => const TravelPreferencesScreen(),
+          builder: (context) => const HomeScreen(),
         ),
       );
-    } on FirebaseAuthException catch (e) {
+      } on FirebaseAuthException catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(e.message ?? 'Sign in failed.')));
+
+      String message = 'Sign in failed. Please try again.';
+      if (e.code == 'invalid-credential' ||
+          e.code == 'wrong-password' ||
+          e.code == 'user-not-found') {
+        message = 'Incorrect email or password.';
+      } else if (e.code == 'invalid-email') {
+        message = 'That email address is not valid.';
+      } else if (e.code == 'too-many-requests') {
+        message = 'Too many attempts. Please try again later.';
+      }
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
     }
   }
 
