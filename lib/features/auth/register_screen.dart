@@ -48,14 +48,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
         (route) => false,
       );
-    } on FirebaseAuthException catch (e) {
+        } on FirebaseAuthException catch (e) {
       if (!mounted) return;
+
       String message = 'Registration failed. Please try again.';
       if (e.code == 'weak-password') {
         message = 'The password provided is too weak.';
       } else if (e.code == 'email-already-in-use') {
         message = 'An account already exists for that email.';
+      } else if (e.code == 'invalid-email') {
+        message = 'That email address is not valid.';
       }
+
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
     }
