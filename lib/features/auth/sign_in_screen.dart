@@ -1,7 +1,9 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+
 import '../../core/utils/validators.dart';
 import '../../core/widgets/app_text_field.dart';
-import '../preferences/travel_preferences_screen.dart';
+import '../home/home_screen.dart';
 import 'register_screen.dart';
 
 class SignInScreen extends StatefulWidget {
@@ -23,14 +25,40 @@ class _SignInScreenState extends State<SignInScreen> {
     super.dispose();
   }
 
-  void _signIn() {
+  Future<void> _signIn() async {
     if (!_formKey.currentState!.validate()) return;
 
-    // TODO: call your real auth service / API here.
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => const TravelPreferencesScreen()),
-    );
+    try {
+      // Sign In existing user
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: _emailCtrl.text.trim(),
+        password: _passwordCtrl.text,
+      );
+      if (!mounted) return;
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const HomeScreen(),
+        ),
+      );
+      } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+
+      String message = 'Sign in failed. Please try again.';
+      if (e.code == 'invalid-credential' ||
+          e.code == 'wrong-password' ||
+          e.code == 'user-not-found') {
+        message = 'Incorrect email or password.';
+      } else if (e.code == 'invalid-email') {
+        message = 'That email address is not valid.';
+      } else if (e.code == 'too-many-requests') {
+        message = 'Too many attempts. Please try again later.';
+      }
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   @override
@@ -38,9 +66,7 @@ class _SignInScreenState extends State<SignInScreen> {
     final theme = Theme.of(context);
 
     return Scaffold(
-       appBar: AppBar(
-        title: const Text('Sign in'),
-      ),
+      appBar: AppBar(title: const Text('Sign in')),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -52,14 +78,19 @@ class _SignInScreenState extends State<SignInScreen> {
                 children: [
                   Image.asset('assets/images/logoV3.png', height: 200),
                   const SizedBox(height: 5),
-                  Text('Welcome back',
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.headlineLarge),
+                  Text(
+                    'Welcome back',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.headlineLarge,
+                  ),
                   const SizedBox(height: 8),
-                  Text('Sign in to continue your journey',
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium
-                          ?.copyWith(color: theme.colorScheme.outline)),
+                  Text(
+                    'Sign in to continue your journey',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.outline,
+                    ),
+                  ),
                   const SizedBox(height: 32),
                   AppTextField(
                     controller: _emailCtrl,
@@ -78,7 +109,10 @@ class _SignInScreenState extends State<SignInScreen> {
                     validator: Validators.password,
                   ),
                   const SizedBox(height: 24),
-                  ElevatedButton(onPressed: _signIn, child: const Text('Sign In')),
+                  ElevatedButton(
+                    onPressed: _signIn,
+                    child: const Text('Sign In'),
+                  ),
                   const SizedBox(height: 16),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -88,7 +122,8 @@ class _SignInScreenState extends State<SignInScreen> {
                         onPressed: () => Navigator.push(
                           context,
                           MaterialPageRoute(
-                              builder: (context) => const RegisterScreen()),
+                            builder: (context) => const RegisterScreen(),
+                          ),
                         ),
                         child: const Text('Register'),
                       ),
