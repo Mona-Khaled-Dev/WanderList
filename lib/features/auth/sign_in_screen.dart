@@ -5,6 +5,7 @@ import '../../core/utils/validators.dart';
 import '../../core/widgets/app_text_field.dart';
 import '../home/home_screen.dart';
 import 'register_screen.dart';
+import '../../core/widgets/bottom_navbar.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -39,7 +40,7 @@ class _SignInScreenState extends State<SignInScreen> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => const HomeScreen(),
+          builder: (context) => const MainNavigationScreen(),
         ),
       );
       } on FirebaseAuthException catch (e) {

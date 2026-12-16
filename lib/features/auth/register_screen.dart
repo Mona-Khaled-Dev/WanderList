@@ -37,6 +37,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
         email: _emailCtrl.text.trim(),
         password: _passwordCtrl.text,
       );
+      await FirebaseAuth.instance.currentUser!
+          .updateDisplayName(_nameCtrl.text.trim());
       // User is now created & signed in!
       if (!mounted) return;
 

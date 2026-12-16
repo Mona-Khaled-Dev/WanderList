@@ -3,8 +3,42 @@ import 'package:flutter/material.dart';
 import 'package:wanderlist/core/theme/app_theme.dart';
 import 'package:wanderlist/features/auth/sign_in_screen.dart';
 
-class ProfileSettingsScreen extends StatelessWidget {
+class ProfileSettingsScreen extends StatefulWidget {
   const ProfileSettingsScreen({super.key});
+  @override
+  State<ProfileSettingsScreen> createState() => _ProfileSettingsScreenState();
+}
+
+class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
+  final _nameCtrl = TextEditingController();
+  final _emailCtrl = TextEditingController();
+  final _budgetCtrl = TextEditingController();
+  final _currencyCtrl = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    final user = FirebaseAuth.instance.currentUser;
+    _nameCtrl.text = user?.displayName ?? '';
+    _emailCtrl.text = user?.email ?? '';
+    _budgetCtrl.text = '1000';
+    _currencyCtrl.text = '\$';
+  }
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _emailCtrl.dispose();
+    _budgetCtrl.dispose();
+    _currencyCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final user = FirebaseAuth.instance.currentUser;
+    await user?.updateDisplayName(_nameCtrl.text.trim());
+    if (mounted) Navigator.pop(context);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,51 +101,30 @@ class ProfileSettingsScreen extends StatelessWidget {
           const SizedBox(height: 24),
 
           _buildSectionTitle('Personal Information'),
-          _buildTextField('Name', 'Alia Hussein', Icons.person),
-          const SizedBox(height: 12),
-          _buildTextField('Email', 'aliahussein@email.com', Icons.email),
-          const SizedBox(height: 24),
-
+          _buildTextField('Name', _nameCtrl, Icons.person),
+          _buildTextField('Email', _emailCtrl, Icons.email),
           _buildSectionTitle('Travel Preferences'),
-          _buildTextField(
-            'Travel Budget',
-            'E£200K',
-            Icons.account_balance_wallet,
-          ),
-          const SizedBox(height: 12),
-          _buildTextField('Preferred Currency', 'E£', Icons.attach_money),
+          _buildTextField('Budget', _budgetCtrl, Icons.account_balance_wallet),
+          _buildTextField('Currency', _currencyCtrl, Icons.attach_money),
+
           const SizedBox(height: 24),
 
-          _buildSectionTitle('Account Settings'),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: Icon(Icons.lock, color: AppColors.soot),
-            title: Text(
-              'Change Password',
-              style: TextStyle(color: AppColors.soot),
+          SizedBox(
+            width: double.infinity,
+            height: 50,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.soot,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12)),
+              ),
+              onPressed: _save,
+              child: const Text('Save Changes',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
             ),
-            trailing: Icon(
-              Icons.arrow_forward_ios,
-              size: 16,
-              color: AppColors.eucalyptus,
-            ),
-            onTap: () {},
           ),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: Icon(Icons.notifications, color: AppColors.soot),
-            title: Text(
-              'Notifications',
-              style: TextStyle(color: AppColors.soot),
-            ),
-            trailing: Icon(
-              Icons.arrow_forward_ios,
-              size: 16,
-              color: AppColors.eucalyptus,
-            ),
-            onTap: () {},
-          ),
-          const SizedBox(height: 32),
+          const SizedBox(height: 12),
 
           SizedBox(
             width: double.infinity,
@@ -132,7 +145,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                 Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(builder: (context) => SignInScreen()),
-                  (Route<dynamic> route) => false,
+                      (Route<dynamic> route) => false,
                 );
               },
               child: const Text(
@@ -161,9 +174,10 @@ class ProfileSettingsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildTextField(String label, String initialValue, IconData icon) {
+  Widget _buildTextField(String label, TextEditingController ctrl,
+      IconData icon) {
     return TextFormField(
-      initialValue: initialValue,
+      controller: ctrl,
       style: TextStyle(color: AppColors.soot),
       decoration: InputDecoration(
         labelText: label,
