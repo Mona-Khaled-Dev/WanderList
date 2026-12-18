@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:wanderlist/features/home/home_screen.dart';
 import '../../core/utils/validators.dart';
 import 'travel_preferences.dart';
+import '../../core/widgets/bottom_navbar.dart';
 
 class TravelPreferencesScreen extends StatefulWidget {
   const TravelPreferencesScreen({super.key});
@@ -254,7 +254,7 @@ class _TravelPreferencesScreenState extends State<TravelPreferencesScreen> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const HomeScreen(),
+                              builder: (context) => const MainNavigationScreen(),
                             ),
                           );
                         },

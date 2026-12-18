@@ -1,6 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-
 import '../../core/utils/validators.dart';
 import '../../core/widgets/app_text_field.dart';
 import '../preferences/travel_preferences_screen.dart';

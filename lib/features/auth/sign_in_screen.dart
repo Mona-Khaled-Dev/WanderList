@@ -1,9 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-
 import '../../core/utils/validators.dart';
 import '../../core/widgets/app_text_field.dart';
-import '../home/home_screen.dart';
 import 'register_screen.dart';
 import '../../core/widgets/bottom_navbar.dart';
 
