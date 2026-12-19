@@ -1,9 +1,12 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+
+import '../../core/data/app_data.dart';
 import '../../core/utils/validators.dart';
 import '../../core/widgets/app_text_field.dart';
-import 'register_screen.dart';
 import '../../core/widgets/bottom_navbar.dart';
+import '../preferences/travel_preferences_screen.dart';
+import 'register_screen.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -16,6 +19,7 @@ class _SignInScreenState extends State<SignInScreen> {
   final _formKey = GlobalKey<FormState>();
   final _emailCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();
+  bool _loading = false;
 
   @override
   void dispose() {
@@ -26,6 +30,7 @@ class _SignInScreenState extends State<SignInScreen> {
 
   Future<void> _signIn() async {
     if (!_formKey.currentState!.validate()) return;
+    setState(() => _loading = true);
 
     try {
       // Sign In existing user
@@ -33,16 +38,22 @@ class _SignInScreenState extends State<SignInScreen> {
         email: _emailCtrl.text.trim(),
         password: _passwordCtrl.text,
       );
+      await AppData.load();
       if (!mounted) return;
 
-      Navigator.pushReplacement(
+      // Clear the stack so "back" can't return to the auth screens.
+      Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(
-          builder: (context) => const MainNavigationScreen(),
+          builder: (context) => AppData.hasPreferences
+              ? const MainNavigationScreen()
+              : const TravelPreferencesScreen(),
         ),
+        (route) => false,
       );
-      } on FirebaseAuthException catch (e) {
+    } on FirebaseAuthException catch (e) {
       if (!mounted) return;
+      setState(() => _loading = false);
 
       String message = 'Sign in failed. Please try again.';
       if (e.code == 'invalid-credential' ||
@@ -51,12 +62,21 @@ class _SignInScreenState extends State<SignInScreen> {
         message = 'Incorrect email or password.';
       } else if (e.code == 'invalid-email') {
         message = 'That email address is not valid.';
+      } else if (e.code == 'network-request-failed') {
+        message = 'No internet connection. Please try again.';
       } else if (e.code == 'too-many-requests') {
         message = 'Too many attempts. Please try again later.';
       }
 
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
+    } catch (e) {
+      // Any other error: stop the spinner so the user can try again
+      if (!mounted) return;
+      setState(() => _loading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Sign in failed. Please try again.')),
+      );
     }
   }
 
@@ -109,8 +129,14 @@ class _SignInScreenState extends State<SignInScreen> {
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(
-                    onPressed: _signIn,
-                    child: const Text('Sign In'),
+                    onPressed: _loading ? null : _signIn,
+                    child: _loading
+                        ? const SizedBox(
+                            height: 22,
+                            width: 22,
+                            child: CircularProgressIndicator(strokeWidth: 2.5),
+                          )
+                        : const Text('Sign In'),
                   ),
                   const SizedBox(height: 16),
                   Row(
@@ -118,7 +144,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     children: [
                       const Text("Don't have an account?"),
                       TextButton(
-                        onPressed: () => Navigator.push(
+                        onPressed: () => Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
                             builder: (context) => const RegisterScreen(),
@@ -136,4 +162,4 @@ class _SignInScreenState extends State<SignInScreen> {
       ),
     );
   }
-}
+}

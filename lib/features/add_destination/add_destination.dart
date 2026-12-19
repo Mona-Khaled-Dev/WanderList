@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
+import '../../core/data/app_data.dart';
 import '../../core/data/destinations.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/utils/validators.dart';
 import '../../core/widgets/app_text_field.dart';
-import '../../core/theme/app_theme.dart';
-
-import 'dart:io';
-import 'package:image_picker/image_picker.dart';
+import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/bottom_navbar.dart';
 
 class AddDestinationScreen extends StatefulWidget {
   const AddDestinationScreen({super.key});
@@ -24,8 +25,9 @@ class _AddDestinationScreenState extends State<AddDestinationScreen> {
   String _imagePath = '';
 
   Future<void> _pickImage() async {
-    final picked = await ImagePicker().pickImage(source: ImageSource.gallery);
-    if (picked != null) setState(() => _imagePath = picked.path);
+    final picked = await ImagePicker()
+        .pickImage(source: ImageSource.gallery, maxWidth: 1600);
+    if (picked != null && mounted) setState(() => _imagePath = picked.path);
   }
 
   @override
@@ -47,12 +49,14 @@ class _AddDestinationScreenState extends State<AddDestinationScreen> {
       _locationController.text.trim(),
       'Other',
       _imagePath,
-      budget.round(),
+      0,
+      notes: _notesController.text.trim(),
+      custom: true,
+      estimated: budget,
     );
-    d.estimated = budget;
-    d.notes = _notesController.text.trim();
 
     bucketList.add(d);
+    AppData.saveBucketList();
     Navigator.pop(context);
   }
 
@@ -62,6 +66,7 @@ class _AddDestinationScreenState extends State<AddDestinationScreen> {
 
     return Scaffold(
       appBar: AppBar(),
+      bottomNavigationBar: const AppBottomNav(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Form(
@@ -97,13 +102,7 @@ class _AddDestinationScreenState extends State<AddDestinationScreen> {
                             Text('Tap to upload a photo'),
                           ],
                         )
-                      : ClipRRect(
-                          borderRadius: BorderRadius.circular(20),
-                          child: Image.file(
-                            File(_imagePath),
-                            fit: BoxFit.cover,
-                          ),
-                        ),
+                      : photo(_imagePath, height: 160),
                 ),
               ),
               const SizedBox(height: 16),
@@ -130,7 +129,7 @@ class _AddDestinationScreenState extends State<AddDestinationScreen> {
               const SizedBox(height: 16),
               AppTextField(
                 controller: _budgetController,
-                label: 'Estimated budget',
+                label: 'Estimated budget (${AppData.currency})',
                 icon: Icons.payments_outlined,
                 keyboardType: TextInputType.number,
                 textInputAction: TextInputAction.done,

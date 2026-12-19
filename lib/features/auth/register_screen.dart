@@ -1,9 +1,11 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+
+import '../../core/data/app_data.dart';
 import '../../core/utils/validators.dart';
 import '../../core/widgets/app_text_field.dart';
 import '../preferences/travel_preferences_screen.dart';
-import '../auth/sign_in_screen.dart';
+import 'sign_in_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -18,6 +20,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _emailCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();
   final _confirmCtrl = TextEditingController();
+  bool _loading = false;
 
   @override
   void dispose() {
@@ -30,15 +33,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   Future<void> _register() async {
     if (!_formKey.currentState!.validate()) return;
+    setState(() => _loading = true);
 
     try {
-      await FirebaseAuth.instance.createUserWithEmailAndPassword(
-        email: _emailCtrl.text.trim(),
+      final name = _nameCtrl.text.trim();
+      final email = _emailCtrl.text.trim();
+      final credential =
+          await FirebaseAuth.instance.createUserWithEmailAndPassword(
+        email: email,
         password: _passwordCtrl.text,
       );
-      await FirebaseAuth.instance.currentUser!
-          .updateDisplayName(_nameCtrl.text.trim());
-      // User is now created & signed in!
+      await credential.user?.updateDisplayName(name);
+      // User is now created & signed in: start them with a clean profile
+      AppData.reset();
+      await AppData.createUser(name, email);
       if (!mounted) return;
 
       // Clear the stack so "back" can't return to the auth screens.
@@ -49,8 +57,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
         (route) => false,
       );
-        } on FirebaseAuthException catch (e) {
+    } on FirebaseAuthException catch (e) {
       if (!mounted) return;
+      setState(() => _loading = false);
 
       String message = 'Registration failed. Please try again.';
       if (e.code == 'weak-password') {
@@ -59,10 +68,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
         message = 'An account already exists for that email.';
       } else if (e.code == 'invalid-email') {
         message = 'That email address is not valid.';
+      } else if (e.code == 'network-request-failed') {
+        message = 'No internet connection. Please try again.';
       }
 
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
+    } catch (e) {
+      // Any other error: stop the spinner so the user can try again
+      if (!mounted) return;
+      setState(() => _loading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Registration failed. Please try again.')),
+      );
     }
   }
 
@@ -131,8 +149,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 24),
                 ElevatedButton(
-                  onPressed: _register,
-                  child: const Text('Create Account'),
+                  onPressed: _loading ? null : _register,
+                  child: _loading
+                      ? const SizedBox(
+                          height: 22,
+                          width: 22,
+                          child: CircularProgressIndicator(strokeWidth: 2.5),
+                        )
+                      : const Text('Create Account'),
                 ),
                 const SizedBox(height: 16),
                 Row(
@@ -140,7 +164,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   children: [
                     const Text('Already have an account?'),
                     TextButton(
-                      onPressed: () => Navigator.push(
+                      onPressed: () => Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
                           builder: (context) => const SignInScreen(),

@@ -44,6 +44,7 @@ class AppTheme {
       displayColor: AppColors.soot,
       fontFamily: GoogleFonts.ibmPlexSerif().fontFamily,
     );
+
     OutlineInputBorder border(Color color, [double width = 1]) =>
         OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),

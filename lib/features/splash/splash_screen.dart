@@ -1,5 +1,10 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+
+import '../../core/data/app_data.dart';
+import '../../core/widgets/bottom_navbar.dart';
 import '../landing/landing_screen.dart';
+import '../preferences/travel_preferences_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -35,16 +40,29 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller.forward();
 
-    Future.delayed(const Duration(seconds: 5), () {
-      if (!mounted) return;
+    _goNext();
+  }
 
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const LandingScreen(),
-        ),
-      );
-    });
+  /// Shows the logo for a moment, then skips sign-in if the user is
+  /// already signed in.
+  Future<void> _goNext() async {
+    final user = FirebaseAuth.instance.currentUser;
+    await Future.wait([
+      Future.delayed(const Duration(milliseconds: 2500)),
+      if (user != null) AppData.load(),
+    ]);
+    if (!mounted) return;
+
+    final Widget next = user == null
+        ? const LandingScreen()
+        : AppData.hasPreferences
+            ? const MainNavigationScreen()
+            : const TravelPreferencesScreen();
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => next),
+    );
   }
 
   @override
@@ -76,4 +94,4 @@ class _SplashScreenState extends State<SplashScreen>
       ),
     );
   }
-}
+}

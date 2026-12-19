@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+
+import '../../core/data/app_data.dart';
 import '../../core/utils/validators.dart';
-import 'travel_preferences.dart';
 import '../../core/widgets/bottom_navbar.dart';
+import 'travel_preferences.dart';
 
 class TravelPreferencesScreen extends StatefulWidget {
   const TravelPreferencesScreen({super.key});
@@ -18,7 +20,6 @@ class _InterestOption {
 }
 
 class _TravelPreferencesScreenState extends State<TravelPreferencesScreen> {
-  static const _currencies = ['USD', 'EUR', 'EGP', 'GBP', 'SAR'];
 
   static const _suggested = [
     'Paris', 'Tokyo', 'Dubai', 'Rome', 'Bali', 'Istanbul', 'Cairo', 'Swiss Alps',
@@ -40,11 +41,20 @@ class _TravelPreferencesScreenState extends State<TravelPreferencesScreen> {
   final _budgetCtrl = TextEditingController();
   final _destCtrl = TextEditingController();
 
-  String _currency = 'USD';
-  final List<String> _destinations = [];
-  final Set<String> _interests = {};
+  String _currency = AppData.currency;
+  final List<String> _destinations = List.of(AppData.preferredDestinations);
+  final Set<String> _interests = AppData.interests.toSet();
 
   bool _showSelectionErrors = false;
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (AppData.budget > 0) {
+      _budgetCtrl.text = AppData.budget.toStringAsFixed(0);
+    }
+  }
 
   @override
   void dispose() {
@@ -62,36 +72,25 @@ class _TravelPreferencesScreenState extends State<TravelPreferencesScreen> {
     _destCtrl.clear();
   }
 
-  void _save() {
+  Future<void> _save() async {
     final formOk = _formKey.currentState!.validate();
     setState(() => _showSelectionErrors = true);
     if (!formOk || _destinations.isEmpty || _interests.isEmpty) return;
 
-    final prefs = TravelPreferences(
+    setState(() => _saving = true);
+    await AppData.savePreferences(TravelPreferences(
       budget: double.parse(_budgetCtrl.text.trim()),
       currency: _currency,
       destinations: List.of(_destinations),
       interests: _interests.toList(),
-    );
+    ));
+    if (!mounted) return;
 
-    // TODO: save `prefs.toMap()` to your backend / local storage,
-    // then navigate to your Home screen.
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Preferences saved 🎉'),
-        content: Text(
-          'Budget: ${prefs.budget.toStringAsFixed(0)} ${prefs.currency}\n'
-          'Destinations: ${prefs.destinations.join(', ')}\n'
-          'Interests: ${prefs.interests.join(', ')}',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('OK'),
-          ),
-        ],
-      ),
+    // Clear the stack so "back" doesn't return to the setup screens.
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (context) => const MainNavigationScreen()),
+      (route) => false,
     );
   }
 
@@ -118,6 +117,10 @@ class _TravelPreferencesScreenState extends State<TravelPreferencesScreen> {
       appBar: AppBar(
         title: const Text('Travel Preferences'),
       ),
+      // During first-time setup there is no navbar yet; when editing later
+      // (from Settings) it shows like on every other screen.
+      bottomNavigationBar:
+          AppData.hasPreferences ? const AppBottomNav() : null,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
@@ -159,7 +162,7 @@ class _TravelPreferencesScreenState extends State<TravelPreferencesScreen> {
                         initialValue: _currency,
                         decoration:
                             const InputDecoration(labelText: 'Currency'),
-                        items: _currencies
+                        items: AppData.currencies
                             .map((c) =>
                                 DropdownMenuItem(value: c, child: Text(c)))
                             .toList(),
@@ -250,15 +253,14 @@ class _TravelPreferencesScreenState extends State<TravelPreferencesScreen> {
                 const SizedBox(height: 32),
 
                 ElevatedButton(
-                  onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const MainNavigationScreen(),
-                            ),
-                          );
-                        },
-                  child: const Text('Save & Continue'),
+                  onPressed: _saving ? null : _save,
+                  child: _saving
+                      ? const SizedBox(
+                          height: 22,
+                          width: 22,
+                          child: CircularProgressIndicator(strokeWidth: 2.5),
+                        )
+                      : const Text('Save & Continue'),
                 ),
               ],
             ),

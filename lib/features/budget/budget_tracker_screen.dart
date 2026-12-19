@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import '../../core/data/app_data.dart';
 import '../../core/data/destinations.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/bottom_navbar.dart';
 
 class BudgetTrackerScreen extends StatefulWidget {
   final Destination destination;
@@ -13,6 +15,13 @@ class BudgetTrackerScreen extends StatefulWidget {
 
 class _BudgetTrackerScreenState extends State<BudgetTrackerScreen> {
   @override
+  void dispose() {
+    // Save the edited amounts when leaving the screen
+    if (bucketList.contains(widget.destination)) AppData.saveBucketList();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final d = widget.destination;
     final colors = Theme.of(context).colorScheme;
@@ -22,6 +31,7 @@ class _BudgetTrackerScreenState extends State<BudgetTrackerScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text('${d.name} Budget')),
+      bottomNavigationBar: const AppBottomNav(),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -37,7 +47,7 @@ class _BudgetTrackerScreenState extends State<BudgetTrackerScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text('Remaining balance', style: TextStyle(color: Colors.white70)),
-                Text('\$${d.remaining().toStringAsFixed(0)}',
+                Text(AppData.money(d.remaining()),
                     style: Theme.of(context).textTheme.headlineLarge
                         ?.copyWith(color: over ? colors.error : Colors.white)),
                 const SizedBox(height: 12),
@@ -49,8 +59,8 @@ class _BudgetTrackerScreenState extends State<BudgetTrackerScreen> {
                   color: over ? colors.error : colors.secondary,
                 ),
                 const SizedBox(height: 8),
-                Text('\$${d.spent().toStringAsFixed(0)} spent of '
-                    '\$${d.estimated.toStringAsFixed(0)}'
+                Text('${AppData.money(d.spent())} spent of '
+                    '${AppData.money(d.estimated)}'
                     '${over ? '  ·  Over budget!' : ''}',
                     style: const TextStyle(color: Colors.white70)),
               ],
@@ -76,11 +86,11 @@ class _BudgetTrackerScreenState extends State<BudgetTrackerScreen> {
       padding: const EdgeInsets.only(bottom: 12),
       child: TextFormField(
         initialValue: value == 0 ? '' : value.toStringAsFixed(0),
-        keyboardType: TextInputType.number,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
         decoration: InputDecoration(
-            labelText: label, prefixText: '\$ ', prefixIcon: Icon(icon)),
-        onChanged: (text) => setState(() => save(double.tryParse(text) ?? 0)),
+            labelText: label, prefixText: '${AppData.symbol} ', prefixIcon: Icon(icon)),
+        onChanged: (text) => setState(() => save(double.tryParse(text.trim()) ?? 0)),
       ),
     );
   }
-}
+}

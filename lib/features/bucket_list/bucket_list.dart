@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../core/data/app_data.dart';
 import '../../core/data/destinations.dart';
 import '../../core/widgets/app_widgets.dart';
-import '../add destination/add_destination.dart';
-import '../destination details/destination_details.dart';
+import '../add_destination/add_destination.dart';
+import '../budget/budget_overview_screen.dart';
+import '../destination_details/destination_details.dart';
 
 class BucketListScreen extends StatefulWidget {
   const BucketListScreen({super.key});
@@ -16,13 +18,22 @@ class _BucketListScreenState extends State<BucketListScreen> {
   // Open another screen, then refresh when we come back
   Future<void> _open(Widget screen) async {
     await Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
-    setState(() {});
+    if (mounted) setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('My Bucket List')),
+      appBar: AppBar(
+        title: const Text('My Bucket List'),
+        actions: [
+          IconButton(
+            tooltip: 'Trip budgets',
+            icon: const Icon(Icons.account_balance_wallet_outlined),
+            onPressed: () => _open(const BudgetOverviewScreen()),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _open(const AddDestinationScreen()),
         child: const Icon(Icons.add),
@@ -50,7 +61,7 @@ class _BucketListScreenState extends State<BucketListScreen> {
                       onTap: () =>
                           _open(DestinationDetailsScreen(destination: d)),
                       // The heart is filled for saved items, so tapping removes it
-                      onHeart: () => setState(() => bucketList.remove(d)),
+                      onHeart: () => setState(() => AppData.toggleBucket(d)),
                     ),
                     const SizedBox(height: 6),
                     // Tap the chip to switch between To Visit / Visited
@@ -60,7 +71,7 @@ class _BucketListScreenState extends State<BucketListScreen> {
                         size: 18,
                       ),
                       label: Text(d.visited ? 'Visited' : 'To Visit'),
-                      onPressed: () => setState(() => d.visited = !d.visited),
+                      onPressed: () => setState(() => AppData.toggleVisited(d)),
                     ),
                   ],
                 );

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import '../../core/data/app_data.dart';
 import '../../core/data/destinations.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/bottom_navbar.dart';
 import 'budget_tracker_screen.dart';
 
 class BudgetOverviewScreen extends StatefulWidget {
@@ -22,6 +24,7 @@ class _BudgetOverviewScreenState extends State<BudgetOverviewScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Trip Budgets')),
+      bottomNavigationBar: const AppBottomNav(),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -33,27 +36,31 @@ class _BudgetOverviewScreenState extends State<BudgetOverviewScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text('All trips', style: TextStyle(color: Colors.white70)),
-                Text('\$${totalSpent.toStringAsFixed(0)} of \$${totalEstimated.toStringAsFixed(0)}',
+                Text('${AppData.money(totalSpent)} of ${AppData.money(totalEstimated)}',
                     style: Theme.of(context).textTheme.headlineLarge
                         ?.copyWith(color: Colors.white)),
               ],
             ),
           ),
           const SizedBox(height: 20),
+          if (bucketList.isEmpty)
+            const Text('Save destinations to your bucket list to budget for them.'),
           for (var d in bucketList)
             DestinationTile(
               d: d,
-              subtitle: 'Spent \$${d.spent().toStringAsFixed(0)} of \$${d.estimated.toStringAsFixed(0)}',
-              trailing: Text('\$${d.remaining().toStringAsFixed(0)} left',
+              subtitle: 'Spent ${AppData.money(d.spent())} of ${AppData.money(d.estimated)}',
+              trailing: Text('${AppData.money(d.remaining())} left',
                   style: TextStyle(
                       fontWeight: FontWeight.bold,
                       color: d.remaining() < 0 ? colors.error : colors.secondary)),
               onTap: () => Navigator.push(context,
                   MaterialPageRoute(builder: (context) => BudgetTrackerScreen(destination: d)))
-                  .then((value) => setState(() {})),
+                  .then((value) {
+                if (mounted) setState(() {});
+              }),
             ),
         ],
       ),
     );
   }
-}
+}

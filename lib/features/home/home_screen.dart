@@ -1,15 +1,18 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:wanderlist/features/bucket%20list/bucket_list.dart';
 
-import '../../core/theme/app_theme.dart';
+import '../../core/data/app_data.dart';
 import '../../core/data/destinations.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_widgets.dart';
-import '../budget/budget_tracker_screen.dart';
 import '../budget/budget_overview_screen.dart';
-import '../profile/profile_screen.dart';
+import '../destination_details/destination_details.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  /// Switches the bottom bar to another tab (2 = Bucket List, 3 = Profile).
+  final ValueChanged<int>? onTabTap;
+
+  const HomeScreen({super.key, this.onTabTap});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -19,36 +22,48 @@ class _HomeScreenState extends State<HomeScreen> {
   final searchController = TextEditingController();
   String search = '';
 
-  void toggleBucket(Destination d) {
-    setState(() {
-      if (bucketList.contains(d)) {
-        bucketList.remove(d);
-      } else {
-        bucketList.add(d);
-      }
-    });
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
   }
+
+  void toggleBucket(Destination d) => setState(() => AppData.toggleBucket(d));
 
   // Opens a screen, then refreshes Home when the user comes back
   void open(Widget screen) {
     Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => screen),
-    ).then((value) => setState(() {}));
+    ).then((value) {
+      if (mounted) setState(() {});
+    });
   }
+
+  void openDetails(Destination d) => open(DestinationDetailsScreen(destination: d));
 
   @override
   Widget build(BuildContext context) {
     final title = Theme.of(context).textTheme.titleLarge;
+    // Feature one of the places the user picked in Travel Preferences
+    final featured = featuredFor(AppData.preferredDestinations);
+    final query = search.toLowerCase();
     final results = destinations.where(
-      (d) => d.name.toLowerCase().contains(search.toLowerCase()),
+      (d) =>
+          d.name.toLowerCase().contains(query) ||
+          d.country.toLowerCase().contains(query),
     );
-    final recommended = destinations.where(
-      (d) => userInterests.contains(d.category) && d != destinations[0],
+    final recommended = recommendedFor(
+      AppData.interests,
+      places: AppData.preferredDestinations,
+      except: featured,
     );
+    final firstName =
+        (FirebaseAuth.instance.currentUser?.displayName ?? '').split(' ').first;
 
     return Scaffold(
       body: ListView(
+        padding: EdgeInsets.zero,
         children: [
           // Logo banner
           Container(
@@ -57,46 +72,41 @@ class _HomeScreenState extends State<HomeScreen> {
               color: AppColors.soot,
               borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
             ),
-            child: Stack(
-              alignment: Alignment.topCenter,
-              children: [
-                Column(
-                  children: [
-                    // Zoom in to trim the empty space around the logo
-                    ClipRect(
-                      child: Transform.scale(
-                        scale: 1.5,
-                        child: Image.asset(
-                          'assets/images/logo.png',
-                          height: 130,
+            child: SafeArea(
+              bottom: false,
+              child: Stack(
+                alignment: Alignment.topCenter,
+                children: [
+                  Column(
+                    children: [
+                      // Zoom in to trim the empty space around the logo
+                      ClipRect(
+                        child: Transform.scale(
+                          scale: 1.5,
+                          child: Image.asset(
+                            'assets/images/logo.png',
+                            height: 130,
+                          ),
                         ),
                       ),
+                      Text(
+                        firstName.isEmpty
+                            ? 'Welcome back!'
+                            : 'Welcome back, $firstName!',
+                        style: title?.copyWith(color: Colors.white),
+                      ),
+                    ],
+                  ),
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    child: GestureDetector(
+                      onTap: () => widget.onTabTap?.call(3),
+                      child: const UserAvatar(),
                     ),
-                    Text(
-                      'Welcome back!',
-                      style: title?.copyWith(color: Colors.white),
-                    ),
-                  ],
-                ),
-              Positioned(
-                top: 0,
-                right: 0,
-                child: GestureDetector(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => ProfileScreen(),
-                        ),
-                        );
-                        },
-                        child: const CircleAvatar(
-                          backgroundColor: AppColors.mist,
-                          child: Icon(Icons.person),
-                          ),
-                          ),
-                    ),
-              ],
+                  ),
+                ],
+              ),
             ),
           ),
 
@@ -111,24 +121,27 @@ class _HomeScreenState extends State<HomeScreen> {
                   decoration: InputDecoration(
                     hintText: 'Search destinations',
                     prefixIcon: const Icon(Icons.search),
-                    suffixIcon: IconButton(
-                      icon: const Icon(Icons.close),
-                      onPressed: () => setState(() {
-                        searchController.clear();
-                        search = '';
-                      }),
-                    ),
+                    suffixIcon: search.isEmpty
+                        ? null
+                        : IconButton(
+                            icon: const Icon(Icons.close),
+                            onPressed: () => setState(() {
+                              searchController.clear();
+                              search = '';
+                            }),
+                          ),
                   ),
                 ),
                 const SizedBox(height: 20),
 
                 // While searching: show results only
                 if (search.isNotEmpty) ...[
+                  if (results.isEmpty) const Text('No destinations found.'),
                   for (var d in results)
                     DestinationTile(
                       d: d,
-                      subtitle: '${d.country} · from \$${d.price}',
-                      onTap: () => open(BudgetTrackerScreen(destination: d)),
+                      subtitle: priceLabel(d),
+                      onTap: () => openDetails(d),
                       trailing: IconButton(
                         icon: Icon(
                           bucketList.contains(d)
@@ -142,11 +155,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   Text('Featured Destination', style: title),
                   const SizedBox(height: 12),
                   PhotoCard(
-                    d: destinations[0],
+                    d: featured,
                     height: 200,
-                    onTap: () =>
-                        open(BudgetTrackerScreen(destination: destinations[0])),
-                    onHeart: () => toggleBucket(destinations[0]),
+                    onTap: () => openDetails(featured),
+                    onHeart: () => toggleBucket(featured),
                   ),
                   const SizedBox(height: 24),
 
@@ -164,8 +176,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: PhotoCard(
                               d: d,
                               height: 200,
-                              onTap: () =>
-                                  open(BudgetTrackerScreen(destination: d)),
+                              onTap: () => openDetails(d),
                               onHeart: () => toggleBucket(d),
                             ),
                           ),
@@ -180,14 +191,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: ElevatedButton.icon(
                           icon: const Icon(Icons.bookmark),
                           label: const Text('Bucket List'),
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => BucketListScreen(),
-                              ),
-                            );
-                          }, // teammate's screen (F)
+                          onPressed: () => widget.onTabTap?.call(2),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -204,18 +208,21 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   Text('My Bucket List', style: title),
                   const SizedBox(height: 12),
+                  if (bucketList.isEmpty)
+                    const Text('Tap the heart on any destination to save it here.'),
                   for (var d in bucketList)
                     DestinationTile(
                       d: d,
                       subtitle: d.visited ? 'Visited' : 'To Visit',
-                      onTap: () => open(BudgetTrackerScreen(destination: d)),
+                      onTap: () => openDetails(d),
                       trailing: IconButton(
                         icon: Icon(
                           d.visited
                               ? Icons.check_circle
                               : Icons.radio_button_unchecked,
                         ),
-                        onPressed: () => setState(() => d.visited = !d.visited),
+                        onPressed: () =>
+                            setState(() => AppData.toggleVisited(d)),
                       ),
                     ),
                 ],
