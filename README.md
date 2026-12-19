@@ -36,23 +36,35 @@ each trip will cost, from flights to food.
 ### 🚀 Getting in
 - **Animated splash screen** with the WanderList logo scaling in.
 - **Landing screen** with a full-screen travel background and two clear choices: *Sign in* or *Create an account*.
-- **Sign in & Register** forms with validation (required fields, email format, passwords of at least 6 characters).
+- **Sign in & Register** with **Firebase Authentication** (email + password), with validation (required fields, email format, passwords of at least 6 characters) and friendly error messages.
+- Already signed in? The splash screen takes you straight to Home.
 
 ### 🧭 Travel Preferences
-- Pick your **interests** (beaches, mountains, food, museums and more) with filter chips.
-- Add the **places you want to visit**, with popular picks to choose from.
+- Pick your **interests** (beaches, adventure, culture & history, food and more) with filter chips.
+- Add the **places you want to visit**, by city or country, with popular picks to choose from.
 - Set a **total budget** and **currency**, then save and continue to Home.
+- Your choices decide what Home shows, and you can change them any time from **Settings → Edit interests & destinations**.
+
+### 🧭 Bottom Navigation
+- Four tabs: **Home**, **Explore**, **Bucket List** and **Profile**.
+- The bar shows on **every screen after sign-in**, including destination details, budgets and settings. Tapping a tab from any screen takes you straight there.
 
 ### 🏠 Home
-- A dark **logo banner** with a warm *Welcome back!*.
-- **Live search** across all destinations.
-- A **Featured Destination** card and a horizontal **Recommended for You** row based on your interests.
+- A dark **logo banner** with a personal *Welcome back, &lt;name&gt;!*.
+- **Live search** across all destinations, by name or country.
+- A **Featured Destination** taken from the places you picked, and a **Recommended for You** row (your places first, then ones matching your interests). Picking a country such as *Egypt* brings up Giza, Luxor, Cairo and more.
 - Tap the ♥ on any destination to add it to or remove it from your **bucket list**.
 - **My Bucket List** section where you tick off places as *Visited*.
 - Quick buttons to **Bucket List** and **Trip Budgets**.
 
+### 🗺️ 45 Destinations
+- Places from every continent, from the **Pyramids of Giza**, **Luxor**, **Aswan** and **Dahab** to **Paris**, **Kyoto**, **Machu Picchu**, **Banff** and **Niagara Falls**.
+- Each one has a landmark photo, a description, a rating, a category and a typical trip price.
+- All photos are saved in `assets/images/` (1600 px), so they show up **without internet**.
+
 ### 🔖 Bucket List
 - A grid of every destination you've saved, with visited / to-visit status.
+- A wallet button that opens **Trip Budgets**.
 - **Add your own destination**: name, location, estimated budget, personal notes and a photo from your gallery.
 - **Destination details**: description, trip costs you can edit, remaining budget, and *Mark as Visited*.
 
@@ -62,7 +74,11 @@ each trip will cost, from flights to food.
 
 ### 🌍 Explore & 👤 Profile
 - **Explore**: search and filter destinations by category (Beaches, Mountains, Cities, Historical Places) and open their details.
-- **Profile**: your stats and visited destinations, plus **settings** to edit your details, change your password, manage notifications and log out.
+- **Profile**: your photo, travel budget, stats (countries visited, places visited, bucket list size) and a grid of visited destinations.
+- **Settings**: change your name, profile photo, budget and currency, edit your interests & destinations, and log out.
+
+### ☁️ Saved to the cloud
+- Everything you save (preferences, profile, bucket list, trip budgets and visited places) is stored in **Cloud Firestore**, so it's still there when you sign in again on any device.
 
 ## 📱 Screenshots
 
@@ -91,25 +107,29 @@ The whole app shares **one theme** (`AppTheme.light` in `lib/core/theme/app_them
 
 - [Flutter](https://flutter.dev) & [Dart](https://dart.dev)
 - [`google_fonts`](https://pub.dev/packages/google_fonts) for IBM Plex Serif
-- [`image_picker`](https://pub.dev/packages/image_picker) for destination photos
-- Core Flutter widgets: `ListView`, `GridView`, `Stack`, `Card`, `Form`, `TextField`, `FilterChip`, `LinearProgressIndicator`
-- Navigation with `Navigator.push`, `pushReplacement` and `pop`
+- [`image_picker`](https://pub.dev/packages/image_picker) for destination and profile photos
+- [`firebase_core`](https://pub.dev/packages/firebase_core), [`firebase_auth`](https://pub.dev/packages/firebase_auth) and [`cloud_firestore`](https://pub.dev/packages/cloud_firestore) for accounts and saved data
+- Core Flutter widgets: `ListView`, `GridView`, `Stack`, `Card`, `Form`, `TextField`, `FilterChip`, `BottomNavigationBar`, `LinearProgressIndicator`
+- Navigation with `Navigator.push`, `pushReplacement`, `pushAndRemoveUntil` and `pop`
 
 ## 📂 Project Structure
 
 ```
 lib/
-├── main.dart                          # Runs TravelApp
+├── main.dart                          # Starts Firebase, then runs TravelApp
+├── firebase_options.dart              # Firebase project settings (generated)
 ├── app/
 │   └── app.dart                       # MaterialApp + theme, starts at SplashScreen
 ├── core/
-│   ├── data/destinations.dart         # Destination model, sample trips, bucket list
+│   ├── data/
+│   │   ├── app_data.dart              # Signed-in user's data, loads/saves Firestore
+│   │   └── destinations.dart          # Destination model, 45 destinations, recommendations
 │   ├── theme/app_theme.dart           # AppColors + AppTheme.light
 │   ├── utils/validators.dart          # Form validation rules
 │   └── widgets/
 │       ├── app_text_field.dart        # Styled text field
-│       ├── app_widgets.dart           # PhotoCard, DestinationTile
-│       └── bottom_navbar.dart         # Bottom navigation bar
+│       ├── app_widgets.dart           # PhotoCard, DestinationTile, UserAvatar
+│       └── bottom_navbar.dart         # 4-tab main screen + AppBottomNav
 └── features/
     ├── splash/                        # Animated logo splash
     ├── landing/                       # Welcome screen
@@ -117,13 +137,13 @@ lib/
     ├── preferences/                   # Travel preferences
     ├── home/                          # Home screen
     ├── explore/                       # Explore & filter destinations
-    ├── bucket list/                   # Saved destinations
-    ├── add destination/               # Add your own destination
-    ├── destination details/           # Destination info + trip costs
+    ├── bucket_list/                   # Saved destinations
+    ├── add_destination/               # Add your own destination
+    ├── destination_details/           # Destination info + trip costs
     ├── budget/                        # Budget overview + tracker
     └── profile/                       # Profile + settings
 
-assets/images/                         # Logos and landing background
+assets/images/                         # Logos, landing background, destination photos
 ```
 
 ## 🚀 Getting Started
@@ -131,7 +151,7 @@ assets/images/                         # Logos and landing background
 ### Prerequisites
 - [Flutter SDK](https://docs.flutter.dev/get-started/install) (Dart SDK 3.13 or newer)
 - Android Studio or VS Code with the Flutter and Dart plugins
-- An emulator, a phone, or Windows desktop
+- An **Android emulator** or an Android phone. Firebase is set up for Android, so don't run it as a Windows desktop app.
 
 ### Run the app
 
@@ -143,11 +163,32 @@ cd WanderList
 # 2. Install packages
 flutter pub get
 
-# 3. Run it
+# 3. Start your Android emulator, then run it
 flutter run
 ```
 
-> 🌐 Destination photos load from the internet, so keep a connection on while using the app.
+> 🌐 Destination photos are built into the app, but signing in and saving need an internet connection.
+
+### 🔥 Firebase setup
+
+The app is already connected to the team's Firebase project (`android/app/google-services.json` and `lib/firebase_options.dart`). In the [Firebase console](https://console.firebase.google.com), make sure that:
+
+1. **Authentication → Sign-in method → Email/Password** is turned on.
+2. A **Firestore Database** has been created.
+3. The **Firestore rules** let each user read and write only their own document:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
+```
+
+Each account gets one document at `users/{uid}`, holding the name, email, budget, currency, interests, preferred destinations, profile photo and bucket list (with each trip's costs and visited status).
 
 ## 👥 Team
 
