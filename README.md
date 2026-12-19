@@ -82,11 +82,31 @@ each trip will cost, from flights to food.
 
 ## 📱 Screenshots
 
-| Landing | Home | Bucket List | Budget Tracker |
-|:---:|:---:|:---:|:---:|
-| <img src="screenshots/landing.png" width="200" /> | <img src="screenshots/home.png" width="200" /> | <img src="screenshots/bucket_list.png" width="200" /> | <img src="screenshots/budget_tracker.png" width="200" /> |
+### Getting in
 
-> 📸 *Add your screenshots to a `screenshots/` folder in the project root using the file names above.*
+| Landing | Sign in | Register | Travel Preferences |
+|:---:|:---:|:---:|:---:|
+| <img src="screenshots/after/landing.png" width="200" /> | <img src="screenshots/after/sign_in.png" width="200" /> | <img src="screenshots/after/register.png" width="200" /> | <img src="screenshots/after/preferences.png" width="200" /> |
+
+### Main tabs
+
+| Home | Explore | Bucket List | Profile |
+|:---:|:---:|:---:|:---:|
+| <img src="screenshots/after/home.png" width="200" /> | <img src="screenshots/after/explore.png" width="200" /> | <img src="screenshots/after/bucket_list.png" width="200" /> | <img src="screenshots/after/profile.png" width="200" /> |
+
+### Trips & settings
+
+| Destination Details | Trip Budgets | Budget Tracker | Settings |
+|:---:|:---:|:---:|:---:|
+| <img src="screenshots/after/destination_details.png" width="200" /> | <img src="screenshots/after/trip_budgets.png" width="200" /> | <img src="screenshots/after/budget_tracker.png" width="200" /> | <img src="screenshots/after/settings.png" width="200" /> |
+
+### 🕰️ Where it started
+
+Our very first version had just three pages: a welcome page, a features grid, and a details page with placeholder text.
+
+| Welcome | Features | Details |
+|:---:|:---:|:---:|
+| <img src="screenshots/before/welcome.png" width="200" /> | <img src="screenshots/before/features.png" width="200" /> | <img src="screenshots/before/details.png" width="200" /> |
 
 ## 🎨 Design
 
