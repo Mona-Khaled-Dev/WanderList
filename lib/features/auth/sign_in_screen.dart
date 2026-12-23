@@ -5,7 +5,8 @@ import '../../core/data/app_data.dart';
 import '../../core/utils/validators.dart';
 import '../../core/widgets/app_text_field.dart';
 import '../../core/widgets/bottom_navbar.dart';
-import '../preferences/travel_preferences_screen.dart';
+//import '../preferences/travel_preferences_screen.dart';
+import '../home/home_screen.dart';
 import 'register_screen.dart';
 
 class SignInScreen extends StatefulWidget {
@@ -47,7 +48,7 @@ class _SignInScreenState extends State<SignInScreen> {
         MaterialPageRoute(
           builder: (context) => AppData.hasPreferences
               ? const MainNavigationScreen()
-              : const TravelPreferencesScreen(),
+              : const HomeScreen(),
         ),
         (route) => false,
       );
@@ -162,4 +163,4 @@ class _SignInScreenState extends State<SignInScreen> {
       ),
     );
   }
-}
+}
